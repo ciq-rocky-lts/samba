@@ -199,7 +199,7 @@
 
 Name:           samba
 Version:        %{samba_version}
-Release:        %{samba_release}%{?dist}
+Release:        %{samba_release}.1%{?dist}
 
 %if 0%{?fedora}
 Epoch:          2
@@ -238,6 +238,10 @@ Patch3:         02-CVE-2023-4091.patch
 Patch4:         03-CVE-2023-42669.patch
 Patch5:         04-CVE-2023-34966.patch
 Patch10:        CVE-patches.patch
+# CVE-2022-2127 - adapted from download.samba.org: https://download.samba.org/pub/samba/patches/security/samba-4.17.10-security-2023-07-19.patch (the source is a series of 28 commits; this patch is commits 1-2 of it)
+Patch11: samba-4.17.5-CVE-2022-2127.patch
+# CVE-2025-9640 - adapted from download.samba.org: https://download.samba.org/pub/samba/patches/security/samba-4.23.2-security-2025-10-15.patch (the source is a series of 4 commits; this patch is commits 3-4 of it)
+Patch12: samba-4.17.5-CVE-2025-9640.patch
 
 Requires(pre): /usr/sbin/groupadd
 
@@ -4305,6 +4309,10 @@ fi
 %endif
 
 %changelog
+* Thu Aug 13 2026 Jason Rodriguez <jrodriguez@ciq.com> - 4.17.5-106.1
+- Fix CVE-2022-2127
+- Fix CVE-2025-9640
+
 * Wed May 27 2026 Jeremy Allison <jallison@ciq.com> - 4.17.5-106
 - CVE-2026-4408 fix.
 - CVE-2026-4480 fix.
